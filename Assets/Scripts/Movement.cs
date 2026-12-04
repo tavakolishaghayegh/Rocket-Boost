@@ -1,16 +1,20 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Movement : MonoBehaviour
 {
-   
-    void Start()
-    {
-        
-    }
+    [SerializeField] InputAction Thrust;
 
-    
-    void Update()
-    {
-        
+    private void OnEnable() {
+        Thrust.Enable();
     }
+  void Update()
+  {
+        if (Thrust.IsPressed())
+        {
+            Debug.Log("yes");
+            
+        }
+  }
+
 }
