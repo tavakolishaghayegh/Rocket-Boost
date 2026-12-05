@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 public class Movement : MonoBehaviour
 {
     [SerializeField] InputAction Thrust;
-      [SerializeField] float thrustStrength=100f;
+     [SerializeField] InputAction Rotation;
+    [SerializeField] float thrustStrength=100f;
      Rigidbody myRigidbody;
 
 
@@ -15,15 +16,26 @@ public class Movement : MonoBehaviour
 
   private void OnEnable() {
         Thrust.Enable();
+        Rotation.Enable();
     }
-  void FixedUpdate()  
-  
+  void FixedUpdate()
+
   {
-        if (Thrust.IsPressed())
-        {
-            myRigidbody.AddRelativeForce(Vector3.up * thrustStrength*Time.fixedDeltaTime);
-            
-        }
+    ProcessThrust();
+    ProcessRotation();
   }
 
+  private void ProcessThrust()
+  {
+    if (Thrust.IsPressed())
+    {
+      myRigidbody.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
+
+    }
+  }
+   private void ProcessRotation()
+    {
+       float rotationInput = Rotation.ReadValue<float>();
+       Debug.Log("here is our rotation value:" +rotationInput);
+    }
 }
