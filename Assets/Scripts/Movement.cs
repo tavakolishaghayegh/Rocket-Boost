@@ -4,8 +4,9 @@ using UnityEngine.InputSystem;
 public class Movement : MonoBehaviour
 {
     [SerializeField] InputAction Thrust;
-     [SerializeField] InputAction Rotation;
+    [SerializeField] InputAction Rotation;
     [SerializeField] float thrustStrength=100f;
+    [SerializeField] float rotationStrength = 100f;
      Rigidbody myRigidbody;
 
 
@@ -37,5 +38,19 @@ public class Movement : MonoBehaviour
     {
        float rotationInput = Rotation.ReadValue<float>();
        Debug.Log("here is our rotation value:" +rotationInput);
+       if(rotationInput < 0)
+        {
+            ApplyRotation(rotationStrength);
+        }
+        else if(rotationInput > 0)
+        {
+            ApplyRotation(-rotationStrength);
+        }
+
     }
+    private void ApplyRotation(float rotationThisFrame)
+    {
+        transform.Rotate(Vector3.forward * rotationThisFrame * Time.fixedDeltaTime);
+    }
+
 }
