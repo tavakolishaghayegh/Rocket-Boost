@@ -8,11 +8,13 @@ public class Movement : MonoBehaviour
     [SerializeField] float thrustStrength=100f;
     [SerializeField] float rotationStrength = 100f;
      Rigidbody myRigidbody;
+     AudioSource audioSource;
 
 
   void Start()
   {
     myRigidbody=GetComponent<Rigidbody>();
+    audioSource=GetComponent<AudioSource>();
   }
 
   private void OnEnable() {
@@ -31,8 +33,18 @@ public class Movement : MonoBehaviour
     if (Thrust.IsPressed())
     {
       myRigidbody.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
+            if (!audioSource.isPlaying)
+            {
+                audioSource.Play();
+                
+            }
+      
 
     }
+        else
+        {
+            audioSource.Stop(); 
+        }
   }
    private void ProcessRotation()
     {
