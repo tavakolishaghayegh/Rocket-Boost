@@ -133,7 +133,7 @@ MonoBehaviour:
       m_Flags: 8
     m_Flags: 0
     m_Priority: 0
-  thrustStrength: 1000
+  thrustStrength: 2000
   rotationStrength: 100
   mainEngine: {fileID: 8300000, guid: cc6ef8347a98e412baa8edc4ac69b932, type: 3}
 --- !u!54 &4665826891331122534

@@ -8,12 +8,18 @@ public class CollisionHandler : MonoBehaviour
     [SerializeField] AudioClip success;
     [SerializeField] AudioClip crash;
     AudioSource audioSource;
+     bool isControllable=true;
   void Start()
   {
    audioSource=GetComponent<AudioSource>();
     
   }
   private void OnCollisionEnter(Collision other) {
+
+      if (!isControllable)
+      {
+         return;
+      }
      
 
     switch (other.gameObject.tag)
@@ -36,6 +42,8 @@ public class CollisionHandler : MonoBehaviour
 
   private void StartSuccessSequence()
   {
+   isControllable=false;
+   audioSource.Stop();
    audioSource.PlayOneShot(success);
    GetComponent<Movement>().enabled=false;
    Invoke("LoadNextLevel",levelLoadDelay);
@@ -45,6 +53,8 @@ public class CollisionHandler : MonoBehaviour
 
   void StartCrashSequence()
   {
+   isControllable=false;
+   audioSource.Stop();
    audioSource.PlayOneShot(crash);
    GetComponent<Movement>().enabled=false;
     Invoke("ReloadLevel",levelLoadDelay) ;
