@@ -135,6 +135,7 @@ MonoBehaviour:
     m_Priority: 0
   thrustStrength: 1000
   rotationStrength: 100
+  mainEngine: {fileID: 8300000, guid: cc6ef8347a98e412baa8edc4ac69b932, type: 3}
 --- !u!54 &4665826891331122534
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -194,7 +195,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: cc6ef8347a98e412baa8edc4ac69b932, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -292,6 +293,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b18073742606d412ba9a600ee1e8cf5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
+  levelLoadDelay: 2
+  success: {fileID: 8300000, guid: 1cf0759100d05454d90759bc406aa9bc, type: 3}
+  crash: {fileID: 8300000, guid: 7ef7e44586c0d40d5b442b8fd486f175, type: 3}
 --- !u!1001 &5150731075640884120
 PrefabInstance:
   m_ObjectHideFlags: 0
