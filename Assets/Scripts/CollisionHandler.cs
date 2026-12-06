@@ -1,5 +1,6 @@
 using UnityEngine;
-
+using UnityEngine.PlayerLoop;
+using UnityEngine.SceneManagement;
 public class CollisionHandler : MonoBehaviour
 {
     private void OnCollisionEnter(Collision other) {
@@ -16,9 +17,15 @@ public class CollisionHandler : MonoBehaviour
          Debug.Log("Why did you pick me up, I'm not in this game");
          break;
          default:
-         Debug.Log("You crashed");
+         ReloadLevel();
          break;
     }
+    void ReloadLevel()
+      {
+         int currentScene=SceneManager.GetActiveScene().buildIndex;
+         SceneManager.LoadScene(currentScene);
+         
+      }
       
     } 
 }
