@@ -845,8 +845,12 @@ PrefabInstance:
       value: Player Rocket
       objectReference: {fileID: 0}
     - target: {fileID: 4665826891331122534, guid: a6a473d8daa0f49e5824b52153ac1f03, type: 3}
+      propertyPath: m_Constraints
+      value: 56
+      objectReference: {fileID: 0}
+    - target: {fileID: 4665826891331122534, guid: a6a473d8daa0f49e5824b52153ac1f03, type: 3}
       propertyPath: m_LinearDamping
-      value: 0.7
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6749395977035208021, guid: a6a473d8daa0f49e5824b52153ac1f03, type: 3}
       propertyPath: m_LocalPosition.x
@@ -894,13 +898,70 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7813132443539281811, guid: a6a473d8daa0f49e5824b52153ac1f03, type: 3}
       propertyPath: rotationStrength
-      value: 50
+      value: 100
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a6a473d8daa0f49e5824b52153ac1f03, type: 3}
+--- !u!1001 &5883852671634988049
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1256010678646846649, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_Name
+      value: Dropship_01_Tank_Red
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.9964272
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.897151
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 1884175498798951939, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a8f6eb21469a04fa0bd6b592bb41dd86, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -913,3 +974,4 @@ SceneRoots:
   - {fileID: 380812503}
   - {fileID: 39707040}
   - {fileID: 945706394224945978}
+  - {fileID: 5883852671634988049}
