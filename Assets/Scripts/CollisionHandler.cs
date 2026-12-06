@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.SceneManagement;
 public class CollisionHandler : MonoBehaviour
 {
+    [SerializeField ] float levelLoadDelay=2f;
     private void OnCollisionEnter(Collision other) {
 
     switch (other.gameObject.tag)
@@ -11,16 +13,33 @@ public class CollisionHandler : MonoBehaviour
          Debug.Log("everything is looking good!");
          break;
       case"Finish":
-         LoadNextLevel();
+         StartSuccessSequence();
+         
          break;
          default:
-         ReloadLevel();
+         StartCrashSequence();
+         
          break;
 
       
       }
+    }
 
-     void LoadNextLevel(){
+  private void StartSuccessSequence()
+  {
+   GetComponent<Movement>().enabled=false;
+   Invoke("LoadNextLevel",levelLoadDelay);
+   
+   
+  }
+
+  void StartCrashSequence()
+  {
+   GetComponent<Movement>().enabled=false;
+    Invoke("ReloadLevel",levelLoadDelay) ;
+  }
+
+  void LoadNextLevel(){
       int currentScene=SceneManager.GetActiveScene().buildIndex;
       int nextScene=currentScene+1;
 
@@ -38,7 +57,7 @@ public class CollisionHandler : MonoBehaviour
          
       }
       
-    } 
+    
      
 }
 
