@@ -49,7 +49,7 @@ public class Movement : MonoBehaviour
    private void ProcessRotation()
     {
        float rotationInput = Rotation.ReadValue<float>();
-       Debug.Log("here is our rotation value:" +rotationInput);
+       
        if(rotationInput < 0)
         {
             ApplyRotation(rotationStrength);
