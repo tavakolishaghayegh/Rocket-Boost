@@ -8,9 +8,12 @@ public class Movement : MonoBehaviour
     [SerializeField] InputAction Rotation;
     [SerializeField] float thrustStrength=100f;
     [SerializeField] float rotationStrength = 100f;
-    [SerializeField] AudioClip mainEngine;
-     Rigidbody myRigidbody;
-     AudioSource audioSource;
+    [SerializeField] AudioClip mainEngineSFX;
+    [SerializeField] ParticleSystem mainEngineParticles;
+    [SerializeField]ParticleSystem rightThrustParticles;
+    [SerializeField]ParticleSystem LeftThrustParticles;
+    Rigidbody myRigidbody;
+    AudioSource audioSource;
 
 
   void Start()
@@ -37,15 +40,22 @@ public class Movement : MonoBehaviour
       myRigidbody.AddRelativeForce(Vector3.up * thrustStrength * Time.fixedDeltaTime);
             if (!audioSource.isPlaying)
             {
-                audioSource.PlayOneShot(mainEngine);
+                audioSource.PlayOneShot(mainEngineSFX);
                 
             }
+            if(!mainEngineParticles.isPlaying)
+            {
+                mainEngineParticles.Play();
+                
+            }
+            
       
 
     }
         else
         {
             audioSource.Stop(); 
+            mainEngineParticles.Stop();
         }
   }
    private void ProcessRotation()
@@ -55,10 +65,27 @@ public class Movement : MonoBehaviour
        if(rotationInput < 0)
         {
             ApplyRotation(rotationStrength);
+            if(!rightThrustParticles.isPlaying)
+            {
+                LeftThrustParticles.Stop();
+                rightThrustParticles.Play();
+                
+            }
         }
         else if(rotationInput > 0)
         {
             ApplyRotation(-rotationStrength);
+            if(!LeftThrustParticles.isPlaying)
+            {
+                rightThrustParticles.Stop();
+                LeftThrustParticles.Play();
+                
+            }
+        }
+        else
+        {
+            rightThrustParticles.Stop();
+            LeftThrustParticles.Stop();
         }
 
     }
