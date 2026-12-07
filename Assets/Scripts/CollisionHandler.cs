@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.PlayerLoop;
 using UnityEngine.SceneManagement;
 public class CollisionHandler : MonoBehaviour
@@ -11,14 +12,33 @@ public class CollisionHandler : MonoBehaviour
     [SerializeField] ParticleSystem crashParticles;
     AudioSource audioSource;
      bool isControllable=true;
+   bool isCollidable=true;
   void Start()
   {
    audioSource=GetComponent<AudioSource>();
     
   }
+  void Update()
+  {
+    RespondToDebugKeys();
+  }
+  void RespondToDebugKeys()
+    {
+        if (Keyboard.current.lKey.wasPressedThisFrame)
+        {
+            LoadNextLevel();
+        }
+        else if (Keyboard.current.cKey.wasPressedThisFrame)
+      {
+         isCollidable=!isCollidable;
+         Debug. Log("c key was pressed");
+
+         
+      }
+    }
   private void OnCollisionEnter(Collision other) {
 
-      if (!isControllable)
+      if (!isControllable || !isCollidable)
       {
          return;
       }

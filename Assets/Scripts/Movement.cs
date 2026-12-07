@@ -19,7 +19,8 @@ AudioSource audioSource;
     myRigidbody=GetComponent<Rigidbody>();
     audioSource=GetComponent<AudioSource>();
 }
- private void OnEnable() {
+  
+  private void OnEnable() {
     Thrust.Enable();
     Rotation.Enable();
 }
