@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Over.unity
+    path: Assets/Scenes/piston.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/Under.unity
+    path: Assets/Scenes/tunnel.unity
     guid: cdb7152aa6a0f4f708cbb2743f930125
   - enabled: 1
     path: Assets/Scenes/Through.unity
